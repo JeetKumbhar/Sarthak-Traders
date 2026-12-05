@@ -1,0 +1,18 @@
+/* Toolbar (search + filters), checkbox, textarea — reused by later list pages */
+.toolbar { display: grid; gap: var(--space-2); grid-template-columns: 1fr; margin-bottom: var(--space-3); }
+.toolbar .field__label { font-size: 0.8125rem; color: var(--muted); }
+@media (min-width: 560px) { .toolbar { grid-template-columns: repeat(3, minmax(0, 1fr)); } .toolbar__search { grid-column: 1 / -1; } }
+@media (min-width: 1024px) { .toolbar { grid-template-columns: minmax(240px, 2fr) repeat(3, minmax(0, 1fr)); align-items: end; } .toolbar__search { grid-column: auto; } }
+
+.textarea { height: auto; min-height: 88px; padding: 10px 12px; resize: vertical; line-height: 1.4; }
+.input-wrap:has(.textarea) { align-items: stretch; }
+
+.check { display: flex; align-items: flex-start; gap: var(--space-3); min-height: var(--control-h); }
+.check__box { flex: none; width: 22px; height: 22px; margin: 11px 0 0; accent-color: var(--navy-900); }
+.check__label { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; cursor: pointer; font-weight: 600; }
+.check__label .field__hint { font-weight: 400; }
+
+.form-grid__full { grid-column: 1 / -1; }
+.form-note { background: var(--amber-100); color: var(--amber-700); border-radius: var(--radius-sm); padding: 8px 12px; font-size: 0.875rem; font-weight: 600; }
+.row-actions { display: flex; flex-wrap: wrap; gap: var(--space-2); justify-content: flex-end; }
+.table-meta { color: var(--muted); font-size: 0.8125rem; display: block; }
