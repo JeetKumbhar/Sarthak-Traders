@@ -4,8 +4,9 @@ import EmptyState from '../common/EmptyState.jsx';
 /**
  * columns: [{ key, header, render?(row), align?: 'right', actions?: true }]
  * On phones each row becomes a labelled card; from 720px it is a normal table.
+ * onRowClick(row) makes the whole row clickable (keep a real link/button inside for keyboard users).
  */
-export default function Table({ columns, rows, rowKey = 'id', caption, loading = false, empty }) {
+export default function Table({ columns, rows, rowKey = 'id', caption, loading = false, empty, onRowClick }) {
   if (!loading && rows.length === 0) {
     return (
       <div className="table-wrap">
@@ -36,7 +37,12 @@ export default function Table({ columns, rows, rowKey = 'id', caption, loading =
                 </tr>
               ))
             : rows.map((row) => (
-                <tr key={row[rowKey]} role="row">
+                <tr
+                  key={row[rowKey]}
+                  role="row"
+                  className={onRowClick ? 'table__row--clickable' : undefined}
+                  onClick={onRowClick ? () => onRowClick(row) : undefined}
+                >
                   {columns.map((c) => (
                     <td key={c.key} role="cell" data-label={c.header} className={cellClass(c)}>
                       {c.render ? c.render(row) : row[c.key]}

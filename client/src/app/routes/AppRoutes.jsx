@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom';
 import DashboardPage from '../../features/dashboard/DashboardPage.jsx';
 import BillingPage from '../../features/billing/BillingPage.jsx';
 import NewBillPage from '../../features/billing/NewBillPage.jsx';
+import BillDetailPage from '../../features/billing/BillDetailPage.jsx';
 import ProductsPage from '../../features/products/ProductsPage.jsx';
 import CustomersPage from '../../features/customers/CustomersPage.jsx';
 import PaymentsPage from '../../features/payments/PaymentsPage.jsx';
@@ -16,6 +17,7 @@ export default function AppRoutes() {
       <Route path="/" element={<DashboardPage />} />
       <Route path="/billing" element={<BillingPage />} />
       <Route path="/billing/new" element={<NewBillPage />} />
+      <Route path="/billing/:id" element={<BillDetailPage />} />
       <Route path="/products" element={<ProductsPage />} />
       <Route path="/customers" element={<CustomersPage />} />
       <Route path="/payments" element={<PaymentsPage />} />

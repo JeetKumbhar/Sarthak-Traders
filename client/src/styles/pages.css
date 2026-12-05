@@ -1,0 +1,43 @@
+/* Shared page patterns + dashboard */
+.panel__head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-3); }
+.panel__head .panel__title { margin-bottom: 0; }
+.panel__sub { color: var(--muted); font-size: 0.875rem; margin-top: 2px; }
+.link-strong { font-weight: 700; color: var(--navy-800); }
+
+.quick-actions { display: grid; gap: var(--space-2); grid-template-columns: 1fr; }
+.quick-actions .btn { width: 100%; }
+@media (min-width: 560px) {
+  .quick-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 720px; }
+}
+
+.stat-card__skeleton { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.range-select { min-width: 160px; width: 100%; }
+@media (min-width: 560px) { .range-select { width: auto; } }
+
+.chart { width: 100%; }
+.chart__svg { width: 100%; height: auto; display: block; }
+.chart__grid { stroke: var(--border); stroke-width: 1; }
+.chart__axis { fill: var(--muted); font-size: 12px; }
+.chart__line { fill: none; stroke: var(--blue-700); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.chart__area { fill: var(--blue-100); opacity: 0.7; }
+.chart__dot { fill: var(--surface); stroke: var(--blue-700); stroke-width: 2; }
+
+.dash-grid { display: grid; gap: var(--space-4); grid-template-columns: minmax(0, 1fr); align-items: start; }
+.dash-grid__main, .dash-grid__side { min-width: 0; }
+.dash-grid__side { display: flex; flex-direction: column; gap: var(--space-4); }
+@media (min-width: 1024px) {
+  .dash-grid { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+}
+
+.table__row--clickable { cursor: pointer; }
+@media (min-width: 720px) { .table__row--clickable:hover td { background: #f8f9fc; } }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list__item { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: 10px 0; border-bottom: 1px solid var(--border); }
+.list__item:last-child { border-bottom: 0; padding-bottom: 0; }
+.list__item:first-child { padding-top: 0; }
+.list__title { font-weight: 600; }
+.list__sub { color: var(--muted); font-size: 0.8125rem; }
+.list__amount { font-weight: 800; white-space: nowrap; }
+.list__amount--due { color: var(--red-700); }
+.list__amount--paid { color: var(--green-700); }
