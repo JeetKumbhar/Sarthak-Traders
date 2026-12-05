@@ -5,6 +5,7 @@ import NewBillPage from '../../features/billing/NewBillPage.jsx';
 import BillDetailPage from '../../features/billing/BillDetailPage.jsx';
 import ProductsPage from '../../features/products/ProductsPage.jsx';
 import CustomersPage from '../../features/customers/CustomersPage.jsx';
+import CustomerDetailPage from '../../features/customers/CustomerDetailPage.jsx';
 import PaymentsPage from '../../features/payments/PaymentsPage.jsx';
 import ReportsPage from '../../features/reports/ReportsPage.jsx';
 import SettingsPage from '../../features/settings/SettingsPage.jsx';
@@ -20,6 +21,7 @@ export default function AppRoutes() {
       <Route path="/billing/:id" element={<BillDetailPage />} />
       <Route path="/products" element={<ProductsPage />} />
       <Route path="/customers" element={<CustomersPage />} />
+      <Route path="/customers/:id" element={<CustomerDetailPage />} />
       <Route path="/payments" element={<PaymentsPage />} />
       <Route path="/reports" element={<ReportsPage />} />
       <Route path="/settings" element={<SettingsPage />} />

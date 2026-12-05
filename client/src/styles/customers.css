@@ -1,0 +1,15 @@
+.muted { color: var(--muted); }
+.amount-due { color: var(--red-700); font-weight: 700; }
+.amount-clear { color: var(--green-700); font-weight: 700; }
+.back-link { display: inline-flex; align-items: center; min-height: var(--control-h); margin-bottom: var(--space-1); font-weight: 600; text-decoration: none; }
+.back-link:hover { text-decoration: underline; }
+
+.dl { margin: 0; display: flex; flex-direction: column; }
+.dl__row { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.dl__row:last-child { border-bottom: 0; padding-bottom: 0; }
+.dl__row:first-child { padding-top: 0; }
+.dl dt { color: var(--muted); font-size: 0.8125rem; font-weight: 600; }
+.dl dd { margin: 2px 0 0; overflow-wrap: anywhere; white-space: pre-line; }
+
+@media (min-width: 560px) { .toolbar--three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .toolbar--three { grid-template-columns: minmax(240px, 2fr) repeat(2, minmax(0, 1fr)); } }

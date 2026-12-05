@@ -23,6 +23,16 @@ describe('mock data integrity', () => {
       expect(Number.isInteger(s.grandTotal)).toBe(true);
     });
   });
+  it('every payment is a positive amount and never exceeds what was still owed on the bill', () => {
+    BILLS.forEach((b) => {
+      let owed = summarizeBill(b).grandTotal;
+      b.payments.forEach((p) => {
+        expect(p.amountPaise).toBeGreaterThan(0);
+        expect(p.amountPaise).toBeLessThanOrEqual(owed);
+        owed -= p.amountPaise;
+      });
+    });
+  });
   it('has no Brand field on products', () => {
     PRODUCTS.forEach((p) => expect(p).not.toHaveProperty('brand'));
   });
