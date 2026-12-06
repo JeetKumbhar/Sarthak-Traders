@@ -1,0 +1,14 @@
+.toolbar--selects { grid-template-columns: 1fr; }
+@media (min-width: 560px) { .toolbar--selects { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.pay-facts { margin: 0 0 var(--space-4); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-2); }
+.pay-facts > div { background: var(--bg); border-radius: var(--radius-sm); padding: var(--space-2) var(--space-3); min-width: 0; }
+.pay-facts dt { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+.pay-facts dd { margin: 0; font-weight: 800; overflow-wrap: anywhere; }
+.pay-facts__due { background: var(--red-100) !important; color: var(--red-700); }
+.pay-facts__due dt { color: var(--red-700); }
+@media (max-width: 420px) { .pay-facts { grid-template-columns: 1fr; } }
+
+.pay-result { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-3) var(--space-4); display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.pay-result__label { color: var(--muted); font-size: 0.875rem; font-weight: 600; }
+.pay-result__value { font-size: 1.5rem; font-weight: 800; }

@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import PageHeader from '../../components/layout/PageHeader.jsx';
 import Button from '../../components/common/Button.jsx';
@@ -6,6 +7,7 @@ import StatusBadge from '../../components/common/StatusBadge.jsx';
 import EmptyState from '../../components/common/EmptyState.jsx';
 import Table from '../../components/tables/Table.jsx';
 import InvoiceView from './InvoiceView.jsx';
+import RecordPaymentModal from './RecordPaymentModal.jsx';
 import { useBills } from './useBills.js';
 import { useCustomers } from '../customers/useCustomers.js';
 import { getBillDetail } from './billDetail.js';
@@ -18,6 +20,7 @@ export default function BillDetailPage() {
   const toast = useToast();
   const bills = useBills();
   const customers = useCustomers();
+  const [paying, setPaying] = useState(false);
   const bill = bills.find((b) => b.id === id);
 
   if (!bill) {
@@ -70,11 +73,7 @@ export default function BillDetailPage() {
               <p>{d.status === 'paid' ? 'This bill is fully paid.' : `${formatINR(d.balance)} is still due.`}</p>
             </div>
             {d.balance > 0 && (
-              <Button
-                variant="accent"
-                className="no-print status-block__action"
-                onClick={() => toast.show({ title: 'Prototype', message: 'Recording payments is built in Phase 8.', variant: 'info' })}
-              >
+              <Button variant="accent" className="no-print status-block__action" onClick={() => setPaying(true)}>
                 Record payment
               </Button>
             )}
@@ -91,6 +90,15 @@ export default function BillDetailPage() {
           </section>
         </aside>
       </div>
+
+      {paying && (
+        <RecordPaymentModal
+          bill={bill}
+          customer={d.customer}
+          onClose={() => setPaying(false)}
+          onRecorded={(p) => toast.show({ title: 'Payment recorded', message: `${formatINR(p.amountPaise)} for bill ${p.billId}`, variant: 'success' })}
+        />
+      )}
     </>
   );
 }

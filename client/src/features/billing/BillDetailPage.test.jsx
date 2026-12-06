@@ -67,10 +67,23 @@ describe('BillDetailPage', () => {
     expect(history.getByText('3 Dec 2026')).toBeInTheDocument();
   });
 
-  it('offers Record payment while money is due', async () => {
+  it('records the final payment: history grows, status becomes Paid, invoice items stay the same', async () => {
     setup('ST-0018');
+    expect(within(screen.getByRole('table', { name: 'Payments for bill ST-0018' })).getAllByRole('row')).toHaveLength(3);
     await userEvent.click(screen.getByRole('button', { name: 'Record payment' }));
-    expect(screen.getByText('Recording payments is built in Phase 8.')).toBeInTheDocument();
+    const dialog = within(screen.getByRole('dialog', { name: 'Record payment' }));
+    await userEvent.click(dialog.getByRole('button', { name: 'Pay full balance' }));
+    await userEvent.click(dialog.getByRole('button', { name: 'Confirm payment' }));
+
+    expect(screen.getByText('Payment recorded')).toBeInTheDocument();
+    expect(screen.getByText('This bill is fully paid.')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Record payment' })).not.toBeInTheDocument();
+    expect(totalsRow('Amount paid')).toHaveTextContent('₹27,500');
+    expect(totalsRow('Balance due')).toHaveTextContent('₹0');
+    expect(totalsRow('Grand total')).toHaveTextContent('₹27,500');
+    const history = within(screen.getByRole('table', { name: 'Payments for bill ST-0018' }));
+    expect(history.getAllByRole('row')).toHaveLength(4);
+    expect(within(screen.getByRole('table', { name: 'Items on bill ST-0018' })).getAllByRole('row')).toHaveLength(3);
   });
 
   it('hides Record payment on a fully paid bill', () => {
