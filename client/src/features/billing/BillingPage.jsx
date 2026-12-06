@@ -9,6 +9,7 @@ import Pagination from '../../components/common/Pagination.jsx';
 import SearchInput from '../../components/forms/SearchInput.jsx';
 import Select from '../../components/forms/Select.jsx';
 import Table from '../../components/tables/Table.jsx';
+import DraftsPanel from './DraftsPanel.jsx';
 import { useBills } from './useBills.js';
 import { useCustomers } from '../customers/useCustomers.js';
 import { DATE_OPTIONS, STATUS_FILTER_OPTIONS, filterBillRows, getBillRows, totalsOf } from './billList.js';
@@ -67,6 +68,8 @@ export default function BillingPage() {
         description="Every bill you have made, with what was paid and what is still due."
         actions={<ButtonLink to="/billing/new" variant="accent" icon="plus">Create new bill</ButtonLink>}
       />
+
+      <DraftsPanel />
 
       <div className="toolbar toolbar--three">
         <div className="toolbar__search">

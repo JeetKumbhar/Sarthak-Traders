@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import BillingPage from './BillingPage.jsx';
 import { ToastProvider } from '../../app/providers/ToastProvider.jsx';
 import { resetCustomers } from '../customers/customerService.js';
-import { resetBills } from './billService.js';
+import { resetBills, saveDraft } from './billService.js';
 
 function setup() {
   return render(
@@ -79,5 +79,30 @@ describe('BillingPage', () => {
   it('has a Create new bill action', () => {
     setup();
     expect(screen.getByRole('link', { name: 'Create new bill' })).toHaveAttribute('href', '/billing/new');
+  });
+
+  describe('saved drafts', () => {
+    const draft = { customerId: 'c2', lines: [{ key: 'l1', productId: 'p5', name: 'Sand', unit: 'Truck', qtyText: '2', rateText: '2500' }], paidText: '', payDate: '2026-12-05', note: '' };
+
+    it('is hidden when there are no drafts', () => {
+      setup();
+      expect(screen.queryByText('Saved drafts')).not.toBeInTheDocument();
+    });
+
+    it('lists a draft with a link to continue it', () => {
+      saveDraft(draft);
+      setup();
+      expect(screen.getByText('Saved drafts')).toBeInTheDocument();
+      expect(screen.getByText('1 item · ₹5,000')).toBeInTheDocument();
+      expect(screen.getByRole('link', { name: 'Continue draft for Amit Sharma' })).toHaveAttribute('href', '/billing/new?draft=D1');
+    });
+
+    it('deletes a draft after confirmation', async () => {
+      saveDraft(draft);
+      setup();
+      await userEvent.click(screen.getByRole('button', { name: 'Delete draft for Amit Sharma' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Delete draft' }));
+      expect(screen.queryByText('Saved drafts')).not.toBeInTheDocument();
+    });
   });
 });

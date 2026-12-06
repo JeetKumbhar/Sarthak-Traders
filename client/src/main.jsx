@@ -1,16 +1,24 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { BrowserRouter } from 'react-router-dom';
+import { RouterProvider, createBrowserRouter } from 'react-router-dom';
 import App from './App.jsx';
 import { ToastProvider } from './app/providers/ToastProvider.jsx';
 import './styles/index.css';
 
-createRoot(document.getElementById('root')).render(
-  <StrictMode>
-    <BrowserRouter>
+// A data router (rather than <BrowserRouter>) is needed so pages can warn before leaving with unsaved changes.
+const router = createBrowserRouter([
+  {
+    path: '*',
+    element: (
       <ToastProvider>
         <App />
       </ToastProvider>
-    </BrowserRouter>
+    ),
+  },
+]);
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <RouterProvider router={router} />
   </StrictMode>,
 );
