@@ -9,7 +9,9 @@ import CustomerPicker from './CustomerPicker.jsx';
 import ProductPicker from './ProductPicker.jsx';
 import BillItemsTable from './BillItemsTable.jsx';
 import BillSummary from './BillSummary.jsx';
-import InvoiceView from './InvoiceView.jsx';
+import InvoiceDocument from './InvoiceDocument.jsx';
+import FitToWidth from '../../components/common/FitToWidth.jsx';
+import { BUSINESS } from '../../data/mock/business.js';
 import { useBills } from './useBills.js';
 import { useDrafts } from './useDrafts.js';
 import { addBill, deleteDraft, saveDraft } from './billService.js';
@@ -161,6 +163,7 @@ export default function NewBillPage() {
         grandTotal: totals.grandTotal,
         paid: totals.paid,
         balance: totals.balance,
+        status: totals.status,
       }
     : null;
 
@@ -237,7 +240,7 @@ export default function NewBillPage() {
           </>
         }
       >
-        {previewDetail && <InvoiceView detail={previewDetail} linkCustomer={false} />}
+        {previewDetail && <FitToWidth><InvoiceDocument detail={previewDetail} business={BUSINESS} /></FitToWidth>}
       </Modal>
 
       {quickAdd && (

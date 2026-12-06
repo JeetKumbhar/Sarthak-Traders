@@ -1,0 +1,84 @@
+/* A4 invoice sheet. Sizes use mm/pt so the printed page matches the preview. */
+@page { size: A4; margin: 12mm 12mm 14mm; }
+
+.invoice-stage { background: #e6eaf3; border-radius: var(--radius-lg); padding: var(--space-3); }
+.invoice-banner { background: var(--amber-100); color: var(--amber-700); border-radius: var(--radius); padding: var(--space-3) var(--space-4); font-size: 0.875rem; font-weight: 600; margin-bottom: var(--space-3); }
+.fit { width: 100%; overflow: hidden; }
+.fit__inner { will-change: transform; }
+
+.sheet {
+  width: 210mm; min-height: 297mm; margin: 0 auto; padding: 12mm; box-sizing: border-box;
+  background: #fff; color: #111827; font-family: var(--font); font-size: 10pt; line-height: 1.4;
+  box-shadow: 0 2px 14px rgba(11, 27, 63, 0.18);
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+.sheet p { margin: 0; overflow-wrap: anywhere; }
+.placeholder { color: #7a86a3; font-style: italic; }
+.num { text-align: right; }
+
+.sheet__header { display: flex; justify-content: space-between; gap: 8mm; padding-bottom: 5mm; border-bottom: 1.2mm solid var(--yellow-500); }
+.sheet__brand { display: flex; gap: 4mm; align-items: flex-start; min-width: 0; }
+.sheet__logo { flex: none; width: 20mm; height: 20mm; border: 0.4mm dashed #9aa4bd; display: grid; place-items: center; font-size: 7pt; color: #8a94ad; letter-spacing: 0.08em; }
+.sheet__biz { font-size: 17pt; font-weight: 800; color: var(--navy-900); line-height: 1.15; }
+.sheet__tag { font-size: 8.5pt; color: #4b587a; margin-bottom: 1.5mm; }
+.sheet__contact { font-size: 9pt; color: #374269; }
+.sheet__doc { text-align: right; flex: none; }
+.sheet__doc-title { font-size: 15pt; font-weight: 800; letter-spacing: 0.06em; color: var(--navy-900); }
+.sheet__meta { margin: 2mm 0 0; display: grid; gap: 1mm; }
+.sheet__meta div { display: flex; justify-content: flex-end; gap: 3mm; }
+.sheet__meta dt { color: #55627f; }
+.sheet__meta dd { margin: 0; font-weight: 700; min-width: 28mm; }
+
+.sheet__label { font-size: 7.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #55627f; }
+.sheet__party { margin: 5mm 0; break-inside: avoid; }
+.sheet__party-name { font-size: 12pt; font-weight: 800; }
+
+.sheet__table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.sheet__table thead { display: table-header-group; }
+.sheet__table tr { break-inside: avoid; }
+.sheet__table th { background: var(--navy-900); color: #fff; font-size: 8.5pt; font-weight: 700; text-align: left; padding: 2.2mm 2.5mm; }
+.sheet__table td { padding: 2.2mm 2.5mm; border-bottom: 0.3mm solid #d9dfec; vertical-align: top; }
+.sheet__table th.num, .sheet__table td.num { text-align: right; }
+.col-sr { width: 17mm; white-space: nowrap; }
+.col-qty { width: 18mm; }
+.col-unit { width: 17mm; }
+.col-rate { width: 26mm; }
+.col-amt { width: 30mm; }
+.sheet__product { overflow-wrap: anywhere; font-weight: 600; }
+
+.sheet__totals { margin: 4mm 0 0 auto; width: 84mm; break-inside: avoid; }
+.sheet__totals div { display: flex; justify-content: space-between; gap: 4mm; padding: 1.6mm 2.5mm; }
+.sheet__totals dd { margin: 0; font-weight: 700; }
+.sheet__grand { background: #eef1f8; font-size: 12pt; font-weight: 800; border-top: 0.4mm solid var(--navy-900); }
+
+.sheet__payment { margin-top: 5mm; display: grid; grid-template-columns: 1fr 1.3fr 1fr; border: 0.4mm solid #c7cfe2; border-radius: 2mm; overflow: hidden; break-inside: avoid; }
+.sheet__pay { padding: 3mm 4mm; border-right: 0.3mm solid #c7cfe2; }
+.sheet__pay:last-child { border-right: 0; }
+.sheet__pay--paid { background: #e1f5e8; color: #0f5a2c; }
+.sheet__pay--due { background: #fde8e6; color: #9b1c12; }
+.sheet__pay-value { font-size: 14pt; font-weight: 800; margin-top: 1mm; }
+.sheet__pay-value--big { font-size: 18pt; }
+.sheet__status { display: inline-block; margin-top: 1.5mm; padding: 1.2mm 3mm; border-radius: 99mm; font-size: 9.5pt; font-weight: 800; letter-spacing: 0.04em; }
+.sheet__status--paid { background: #e1f5e8; color: #0f5a2c; }
+.sheet__status--partial { background: #fff0d1; color: #7a4600; }
+.sheet__status--unpaid { background: #fde8e6; color: #9b1c12; }
+
+.sheet__pay-list { width: 100%; margin-top: 4mm; border-collapse: collapse; font-size: 9pt; break-inside: avoid; }
+.sheet__pay-list th { text-align: left; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.05em; color: #55627f; padding: 1.2mm 2.5mm; border-bottom: 0.3mm solid #c7cfe2; }
+.sheet__pay-list th.num { text-align: right; }
+.sheet__pay-list td { padding: 1.4mm 2.5mm; border-bottom: 0.2mm solid #e3e8f2; }
+
+.sheet__footer { margin-top: 9mm; display: grid; grid-template-columns: 1fr 1fr; gap: 8mm; break-inside: avoid; }
+.sheet__sign { text-align: center; }
+.sheet__sign-for { font-size: 9pt; color: #374269; }
+.sheet__sign-line { height: 14mm; border-bottom: 0.3mm solid #111827; margin: 0 4mm 1.5mm; }
+.sheet__thanks { grid-column: 1 / -1; text-align: center; font-weight: 700; color: var(--navy-800); padding-top: 3mm; border-top: 0.3mm solid #d9dfec; }
+
+@media print {
+  html, body { background: #fff !important; }
+  .invoice-stage { background: none; padding: 0; border-radius: 0; }
+  .fit { height: auto !important; overflow: visible; }
+  .fit__inner { width: auto !important; transform: none !important; }
+  .sheet { width: auto; min-height: 0; margin: 0; padding: 0; box-shadow: none; }
+  .invoice-preview .page-header, .invoice-preview .no-print { display: none !important; }
+}

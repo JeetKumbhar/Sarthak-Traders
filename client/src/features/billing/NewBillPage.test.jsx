@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { RouterProvider, createMemoryRouter } from 'react-router-dom';
 import NewBillPage from './NewBillPage.jsx';
@@ -25,10 +25,10 @@ function setup(path = '/billing/new') {
 const click = (name) => userEvent.click(screen.getByRole('button', { name }));
 const pickCustomer = (name) => click(`Select ${name}`);
 // The picker shows only the first 6 products, so search for the product first, as a user would.
+// The name goes in as a single input event: typing ~20 characters one at a time through userEvent made this
+// file's longest test run past the 5 s limit. Per-keystroke search is still covered by the "sand{Enter}" test below.
 async function addProduct(name) {
-  const search = screen.getByLabelText('Search products');
-  await userEvent.clear(search);
-  await userEvent.type(search, name);
+  fireEvent.change(screen.getByLabelText('Search products'), { target: { value: name } });
   await userEvent.click(await screen.findByRole('button', { name: `Add ${name}` }));
 }
 async function setField(label, value) {

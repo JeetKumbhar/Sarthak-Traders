@@ -86,12 +86,9 @@ describe('BillDetailPage', () => {
     expect(screen.getByText('No payments yet')).toBeInTheDocument();
   });
 
-  it('prints through the browser print dialog', async () => {
-    const print = vi.fn();
-    window.print = print;
+  it('links to the printable invoice', () => {
     setup('ST-0018');
-    await userEvent.click(screen.getByRole('button', { name: 'Print' }));
-    expect(print).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('link', { name: 'Invoice / PDF' })).toHaveAttribute('href', '/billing/ST-0018/invoice');
   });
 
   it('explains when the bill does not exist', () => {

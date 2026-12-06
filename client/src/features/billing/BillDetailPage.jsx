@@ -54,12 +54,7 @@ export default function BillDetailPage() {
       <PageHeader
         title={`Bill ${d.id}`}
         description={`${formatLong(d.date)} · ${d.customer?.name ?? 'Unknown customer'}`}
-        actions={
-          <>
-            <Button variant="secondary" onClick={() => window.print()}>Print</Button>
-            <Button variant="secondary" onClick={() => toast.show({ title: 'Prototype', message: 'PDF download is built in Phase 7.', variant: 'info' })}>Download PDF</Button>
-          </>
-        }
+        actions={<ButtonLink to={`/billing/${d.id}/invoice`} variant="accent">Invoice / PDF</ButtonLink>}
       />
 
       <div className="dash-grid">
