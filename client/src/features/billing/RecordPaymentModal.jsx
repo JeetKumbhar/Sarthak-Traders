@@ -4,6 +4,8 @@ import Button from '../../components/common/Button.jsx';
 import StatusBadge from '../../components/common/StatusBadge.jsx';
 import TextInput from '../../components/forms/TextInput.jsx';
 import DateInput from '../../components/forms/DateInput.jsx';
+import Select from '../../components/forms/Select.jsx';
+import { useSettings } from '../settings/useSettings.js';
 import { previewPayment, validatePayment } from './payments.js';
 import { recordPayment } from './billService.js';
 import { parseAmount, paiseToInputText } from './createBill.js';
@@ -14,6 +16,8 @@ import { DEMO_TODAY } from '../../data/mock/demo.js';
 /** Mount only while open (conditionally render it). onRecorded(payment) runs after a successful save. */
 export default function RecordPaymentModal({ bill, customer, onClose, onRecorded }) {
   const s = summarizeBill(bill);
+  const { paymentMethods } = useSettings();
+  const [method, setMethod] = useState('');
   const [amountText, setAmountText] = useState('');
   const [dateText, setDateText] = useState(DEMO_TODAY);
   const [note, setNote] = useState('');
@@ -35,7 +39,7 @@ export default function RecordPaymentModal({ bill, customer, onClose, onRecorded
       return;
     }
     saving.current = true;
-    const result = recordPayment(bill.id, { date: dateText, amountPaise: parseAmount(amountText).paise, note });
+    const result = recordPayment(bill.id, { date: dateText, amountPaise: parseAmount(amountText).paise, note, method });
     if (!result.ok) {
       saving.current = false;
       setServiceError(result.error);
@@ -81,6 +85,9 @@ export default function RecordPaymentModal({ bill, customer, onClose, onRecorded
             <Button variant="secondary" size="sm" onClick={() => setAmountText(paiseToInputText(s.balance))}>Pay full balance</Button>
           </div>
           <DateInput label="Payment date" required value={dateText} min={bill.date} max={DEMO_TODAY} onChange={(e) => setDateText(e.target.value)} error={(showErrors || touched) ? errors.date : undefined} />
+          {paymentMethods.length > 0 && (
+            <Select label="Payment method (optional)" placeholder="Not specified" options={paymentMethods.map((m) => ({ value: m, label: m }))} value={method} onChange={(e) => setMethod(e.target.value)} />
+          )}
           <TextInput label="Reference or note (optional)" value={note} onChange={(e) => setNote(e.target.value)} maxLength={120} autoComplete="off" placeholder="e.g. UPI reference" error={showErrors ? errors.note : undefined} />
 
           <div className="pay-result" aria-label="Result of this payment" aria-live="polite">

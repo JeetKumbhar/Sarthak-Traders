@@ -2,10 +2,11 @@ import Button from '../../components/common/Button.jsx';
 import StatusBadge from '../../components/common/StatusBadge.jsx';
 import TextInput from '../../components/forms/TextInput.jsx';
 import DateInput from '../../components/forms/DateInput.jsx';
+import Select from '../../components/forms/Select.jsx';
 import { formatINR } from '../../lib/money.js';
 
 export default function BillSummary({
-  totals, paidText, payDate, note, minDate, maxDate, errors, showError,
+  totals, paidText, payDate, note, minDate, maxDate, errors, showError, methods = [], method = '', onMethodChange,
   onPaidChange, onPaidBlur, onPayDateChange, onNoteChange, onMarkPaid, onGenerate, onPreview, onSaveDraft, onDiscard,
 }) {
   return (
@@ -32,6 +33,9 @@ export default function BillSummary({
           <Button variant="secondary" size="sm" disabled={totals.grandTotal <= 0} onClick={onMarkPaid}>Mark fully paid</Button>
         </div>
         <DateInput label="Payment date" value={payDate} min={minDate} max={maxDate} onChange={(e) => onPayDateChange(e.target.value)} error={errors.payDate} />
+        {methods.length > 0 && (
+          <Select label="Payment method (optional)" placeholder="Not specified" options={methods.map((m) => ({ value: m, label: m }))} value={method} onChange={(e) => onMethodChange(e.target.value)} />
+        )}
         <TextInput label="Payment note or reference (optional)" value={note} onChange={(e) => onNoteChange(e.target.value)} maxLength={100} autoComplete="off" placeholder="e.g. UPI reference" />
       </div>
 

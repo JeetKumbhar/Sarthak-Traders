@@ -18,6 +18,8 @@
 
 .sheet__header { display: flex; justify-content: space-between; gap: 8mm; padding-bottom: 5mm; border-bottom: 1.2mm solid var(--yellow-500); }
 .sheet__brand { display: flex; gap: 4mm; align-items: flex-start; min-width: 0; }
+.sheet__logo-img { flex: none; width: 20mm; height: 20mm; object-fit: contain; }
+.sheet__terms { white-space: pre-line; font-size: 8.5pt; color: #374269; }
 .sheet__logo { flex: none; width: 20mm; height: 20mm; border: 0.4mm dashed #9aa4bd; display: grid; place-items: center; font-size: 7pt; color: #8a94ad; letter-spacing: 0.08em; }
 .sheet__biz { font-size: 17pt; font-weight: 800; color: var(--navy-900); line-height: 1.15; }
 .sheet__tag { font-size: 8.5pt; color: #4b587a; margin-bottom: 1.5mm; }

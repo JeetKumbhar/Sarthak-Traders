@@ -10,7 +10,7 @@ const Placeholder = ({ children }) => <span className="placeholder">[{children}]
  * The printable A4 invoice. Prototype layout: no tax, discount or charges (not confirmed with the client).
  * detail: { id, date, customer, items, subtotal, grandTotal, paid, balance, status, payments? }
  */
-export default function InvoiceDocument({ detail: d, business }) {
+export default function InvoiceDocument({ detail: d, business, terms = '' }) {
   const c = d.customer;
   const place = [c?.city, c?.state, c?.pin].filter(Boolean).join(', ');
   const payments = d.payments ?? [];
@@ -19,7 +19,11 @@ export default function InvoiceDocument({ detail: d, business }) {
     <article className="sheet" aria-label={`Invoice ${d.id}`}>
       <header className="sheet__header">
         <div className="sheet__brand">
-          <div className="sheet__logo" aria-hidden="true">LOGO</div>
+          {business.logoDataUrl ? (
+            <img className="sheet__logo-img" src={business.logoDataUrl} alt={`${business.name} logo`} />
+          ) : (
+            <div className="sheet__logo" aria-hidden="true">LOGO</div>
+          )}
           <div>
             <p className="sheet__biz">{business.name}</p>
             <p className="sheet__tag">{business.tagline}</p>
@@ -93,7 +97,7 @@ export default function InvoiceDocument({ detail: d, business }) {
           <thead><tr><th scope="col">Payment date</th><th scope="col">Reference</th><th className="num" scope="col">Amount</th></tr></thead>
           <tbody>
             {payments.map((p) => (
-              <tr key={p.id}><td>{formatLong(p.date)}</td><td>{p.note || '—'}</td><td className="num">{formatINR(p.amountPaise)}</td></tr>
+              <tr key={p.id}><td>{formatLong(p.date)}</td><td>{[p.method, p.note].filter(Boolean).join(' · ') || '—'}</td><td className="num">{formatINR(p.amountPaise)}</td></tr>
             ))}
           </tbody>
         </table>
@@ -102,7 +106,7 @@ export default function InvoiceDocument({ detail: d, business }) {
       <footer className="sheet__footer">
         <div>
           <p className="sheet__label">Terms &amp; notes</p>
-          <p className="placeholder">[Terms and conditions — to be confirmed with the shop]</p>
+          {terms.trim() ? <p className="sheet__terms">{terms}</p> : <p className="placeholder">[Terms and conditions — to be confirmed with the shop]</p>}
         </div>
         <div className="sheet__sign">
           <p className="sheet__sign-for">For {business.name}</p>

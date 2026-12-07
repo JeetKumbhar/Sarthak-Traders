@@ -11,7 +11,7 @@ import BillItemsTable from './BillItemsTable.jsx';
 import BillSummary from './BillSummary.jsx';
 import InvoiceDocument from './InvoiceDocument.jsx';
 import FitToWidth from '../../components/common/FitToWidth.jsx';
-import { BUSINESS } from '../../data/mock/business.js';
+import { useSettings } from '../settings/useSettings.js';
 import { useBills } from './useBills.js';
 import { useDrafts } from './useDrafts.js';
 import { addBill, deleteDraft, saveDraft } from './billService.js';
@@ -33,7 +33,7 @@ function initialState(params, drafts, customers) {
   const wanted = params.get('customerId');
   return {
     customerId: customers.some((c) => c.id === wanted) ? wanted : null,
-    lines: [], paidText: '', payDate: DEMO_TODAY, note: '', draftId: null,
+    lines: [], paidText: '', payDate: DEMO_TODAY, note: '', method: '', draftId: null,
   };
 }
 
@@ -44,6 +44,7 @@ export default function NewBillPage() {
   const bills = useBills();
   const drafts = useDrafts();
   const customers = useCustomers();
+  const settings = useSettings();
   const allProducts = useProducts();
   const products = allProducts.filter((p) => p.active);
 
@@ -53,8 +54,9 @@ export default function NewBillPage() {
   const [paidText, setPaidText] = useState(init.paidText);
   const [payDate, setPayDate] = useState(init.payDate);
   const [note, setNote] = useState(init.note);
+  const [method, setMethod] = useState(init.method ?? '');
   const [draftId, setDraftId] = useState(init.draftId);
-  const [savedSnapshot, setSavedSnapshot] = useState(() => JSON.stringify({ customerId: init.customerId, lines: init.lines, paidText: init.paidText, payDate: init.payDate, note: init.note }));
+  const [savedSnapshot, setSavedSnapshot] = useState(() => JSON.stringify({ customerId: init.customerId, lines: init.lines, paidText: init.paidText, payDate: init.payDate, note: init.note, method: init.method ?? '' }));
   const [showErrors, setShowErrors] = useState(false);
   const [touched, setTouched] = useState(() => new Set());
   const [notice, setNotice] = useState('');
@@ -66,7 +68,7 @@ export default function NewBillPage() {
   const leaving = useRef(false);
   const submitted = useRef(false);
 
-  const snapshot = JSON.stringify({ customerId, lines, paidText, payDate, note });
+  const snapshot = JSON.stringify({ customerId, lines, paidText, payDate, note, method });
   const dirty = snapshot !== savedSnapshot;
   const dirtyRef = useRef(dirty);
   dirtyRef.current = dirty;
@@ -74,7 +76,7 @@ export default function NewBillPage() {
   const errors = validateBillForm({ customerId, lines, paidText, payDate }, { customers, billDate: DEMO_TODAY, today: DEMO_TODAY });
   const totals = calculateTotals(lines, paidText);
   const customer = customers.find((c) => c.id === customerId) ?? null;
-  const billNumber = nextBillNumber(bills);
+  const billNumber = nextBillNumber(bills, settings.invoice.prefix);
   const shown = (key) => showErrors || touched.has(key);
   const touch = (key) => setTouched((t) => new Set(t).add(key));
 
@@ -125,7 +127,7 @@ export default function NewBillPage() {
     if (submitted.current) return;
     if (hasErrors(errors)) return reveal();
     submitted.current = true;
-    const bill = buildBill({ id: billNumber, date: DEMO_TODAY, customerId, lines, paidText, payDate, note, paymentId: nextPaymentId(bills) });
+    const bill = buildBill({ id: billNumber, date: DEMO_TODAY, customerId, lines, paidText, payDate, note, method, paymentId: nextPaymentId(bills) });
     addBill(bill);
     if (draftId) deleteDraft(draftId);
     toast.show({ title: `Bill ${bill.id} created`, message: customer?.name, variant: 'success' });
@@ -142,7 +144,7 @@ export default function NewBillPage() {
       toast.show({ title: 'Nothing to save yet', message: 'Choose a customer or add a product first.', variant: 'info' });
       return;
     }
-    const saved = saveDraft({ id: draftId ?? undefined, customerId, lines, paidText, payDate, note });
+    const saved = saveDraft({ id: draftId ?? undefined, customerId, lines, paidText, payDate, note, method });
     setDraftId(saved.id);
     setSavedSnapshot(snapshot);
     toast.show({ title: 'Draft saved', message: 'Find it on the Billing page to continue later.', variant: 'success' });
@@ -212,6 +214,9 @@ export default function NewBillPage() {
             onPaidBlur={() => touch('paid')}
             onPayDateChange={setPayDate}
             onNoteChange={setNote}
+            methods={settings.paymentMethods}
+            method={method}
+            onMethodChange={setMethod}
             onMarkPaid={() => setPaidText(String(totals.grandTotal % 100 === 0 ? totals.grandTotal / 100 : (totals.grandTotal / 100).toFixed(2)))}
             onGenerate={generate}
             onPreview={preview}
@@ -240,7 +245,7 @@ export default function NewBillPage() {
           </>
         }
       >
-        {previewDetail && <FitToWidth><InvoiceDocument detail={previewDetail} business={BUSINESS} /></FitToWidth>}
+        {previewDetail && <FitToWidth><InvoiceDocument detail={previewDetail} business={settings.business} terms={settings.invoice.terms} /></FitToWidth>}
       </Modal>
 
       {quickAdd && (

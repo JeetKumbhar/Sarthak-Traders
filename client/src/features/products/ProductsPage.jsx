@@ -12,16 +12,18 @@ import ProductFormModal from './ProductFormModal.jsx';
 import { useProducts } from './useProducts.js';
 import { createProduct, setProductActive, updateProduct } from './productService.js';
 import { filterAndSortProducts } from './productList.js';
-import { CATEGORIES, SORT_OPTIONS, STATUS_OPTIONS } from './productOptions.js';
+import { SORT_OPTIONS, STATUS_OPTIONS } from './productOptions.js';
+import { useSettings } from '../settings/useSettings.js';
 import { useToast } from '../../app/providers/ToastProvider.jsx';
 import { formatINR } from '../../lib/money.js';
 
 const PAGE_SIZE = 8;
-const CATEGORY_FILTER = [{ value: 'all', label: 'All categories' }, ...CATEGORIES.map((c) => ({ value: c, label: c }))];
 
 export default function ProductsPage() {
   const products = useProducts();
   const toast = useToast();
+  const { categories } = useSettings();
+  const categoryFilter = [{ value: 'all', label: 'All categories' }, ...categories.map((c) => ({ value: c, label: c }))];
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [status, setStatus] = useState('all');
@@ -128,7 +130,7 @@ export default function ProductsPage() {
         <div className="toolbar__search">
           <SearchInput label="Search products" placeholder="Search by product name…" value={query} onChange={change(setQuery)} />
         </div>
-        <Select label="Category" options={CATEGORY_FILTER} value={category} onChange={(e) => change(setCategory)(e.target.value)} />
+        <Select label="Category" options={categoryFilter} value={category} onChange={(e) => change(setCategory)(e.target.value)} />
         <Select label="Status" options={STATUS_OPTIONS} value={status} onChange={(e) => change(setStatus)(e.target.value)} />
         <Select label="Sort by" options={SORT_OPTIONS} value={sort} onChange={(e) => change(setSort)(e.target.value)} />
       </div>

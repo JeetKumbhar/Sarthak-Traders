@@ -124,11 +124,15 @@ export function addProductToLines(lines, product, key) {
 }
 
 const nextNumber = (ids, prefix) => ids.reduce((max, id) => Math.max(max, Number(String(id).replace(prefix, '')) || 0), 0) + 1;
-export const nextBillNumber = (bills) => `ST-${String(nextNumber(bills.map((b) => b.id), 'ST-')).padStart(4, '0')}`;
+/** Continues the number sequence whatever the prefix, so old bills keep their numbers and new ones never clash. */
+export function nextBillNumber(bills, prefix = 'ST-') {
+  const last = bills.reduce((max, b) => Math.max(max, Number(/(\d+)$/.exec(String(b.id))?.[1]) || 0), 0);
+  return `${prefix}${String(last + 1).padStart(4, '0')}`;
+}
 export const nextPaymentId = (bills) => `PAY-${String(nextNumber(bills.flatMap((b) => b.payments.map((p) => p.id)), 'PAY-')).padStart(4, '0')}`;
 
 /** Turns a validated form into a stored bill. Items snapshot name, unit and rate so later catalogue edits never change it. */
-export function buildBill({ id, date, customerId, lines, paidText, payDate, note, paymentId }) {
+export function buildBill({ id, date, customerId, lines, paidText, payDate, note, paymentId, method = '' }) {
   const items = lines.map((l) => ({
     productId: l.productId,
     name: l.name,
@@ -138,7 +142,7 @@ export function buildBill({ id, date, customerId, lines, paidText, payDate, note
   }));
   const paid = parseAmount(paidText);
   const payments = !paid.error && paid.paise > 0
-    ? [{ id: paymentId, billId: id, date: payDate, amountPaise: paid.paise, ...(note.trim() ? { note: note.trim() } : {}) }]
+    ? [{ id: paymentId, billId: id, date: payDate, amountPaise: paid.paise, ...(method ? { method } : {}), ...(note.trim() ? { note: note.trim() } : {}) }]
     : [];
   return { id, date, customerId, items, payments };
 }

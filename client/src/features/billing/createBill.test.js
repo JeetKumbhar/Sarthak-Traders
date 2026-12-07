@@ -138,6 +138,14 @@ describe('numbering', () => {
   });
 });
 
+describe('nextBillNumber with a custom prefix', () => {
+  it('continues the sequence under the new prefix without clashing with old numbers', () => {
+    expect(nextBillNumber(BILLS, 'INV-')).toBe('INV-0026');
+    expect(nextBillNumber([...BILLS, { id: 'INV-0026', payments: [] }], 'INV-')).toBe('INV-0027');
+    expect(nextBillNumber([...BILLS, { id: 'INV-0026', payments: [] }], 'ST-')).toBe('ST-0027');
+  });
+});
+
 describe('buildBill', () => {
   const base = { id: 'ST-0026', date: '2026-12-05', customerId: 'c1', payDate: '2026-12-05', note: '', paymentId: 'PAY-0099' };
   it('creates a bill whose totals match the form totals', () => {
@@ -146,6 +154,11 @@ describe('buildBill', () => {
     expect(summarizeBill(bill)).toEqual({ subtotal: 2750000, grandTotal: 2750000, paid: 1500000, balance: 1250000, status: 'partial' });
     expect(bill.items[0]).toEqual({ productId: 'p1', name: 'UltraTech Cement PPC', unit: 'Bag', qty: 50, ratePaise: 38000 });
     expect(bill.payments).toEqual([{ id: 'PAY-0099', billId: 'ST-0026', date: '2026-12-05', amountPaise: 1500000, note: 'UPI ref 123' }]);
+  });
+  it('stores the payment method only when one was chosen', () => {
+    const lines = [line()];
+    expect(buildBill({ ...base, lines, paidText: '100', method: 'UPI' }).payments[0].method).toBe('UPI');
+    expect(buildBill({ ...base, lines, paidText: '100' }).payments[0]).not.toHaveProperty('method');
   });
   it('records no payment when nothing is paid', () => {
     expect(buildBill({ ...base, lines: [line()], paidText: '' }).payments).toEqual([]);

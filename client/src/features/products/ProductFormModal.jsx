@@ -6,7 +6,7 @@ import TextInput from '../../components/forms/TextInput.jsx';
 import TextArea from '../../components/forms/TextArea.jsx';
 import Select from '../../components/forms/Select.jsx';
 import Checkbox from '../../components/forms/Checkbox.jsx';
-import { CATEGORIES, UNITS } from './productOptions.js';
+import { useSettings } from '../settings/useSettings.js';
 import { findDuplicate, normalizeName, parseRate, validateProduct } from './productValidation.js';
 
 const toOptions = (list) => list.map((v) => ({ value: v, label: v }));
@@ -15,9 +15,9 @@ function rateToText(paise) {
   return paise % 100 === 0 ? String(paise / 100) : (paise / 100).toFixed(2);
 }
 
-function toFormValues(product) {
+function toFormValues(product, units) {
   if (!product) return { name: '', category: '', unit: '', customUnit: '', rate: '', description: '', active: true };
-  const known = UNITS.includes(product.unit);
+  const known = units.includes(product.unit);
   return {
     name: product.name,
     category: product.category,
@@ -32,7 +32,9 @@ function toFormValues(product) {
 /** Mount with a fresh `key` each time it opens so the form always starts from the right values. */
 export default function ProductFormModal({ product, products, onSave, onClose }) {
   const editing = Boolean(product);
-  const [values, setValues] = useState(() => toFormValues(product));
+  const { categories, units } = useSettings();
+  const [values, setValues] = useState(() => toFormValues(product, units));
+  const categoryList = product && !categories.includes(product.category) ? [...categories, product.category] : categories;
   const [errors, setErrors] = useState({});
   const [confirmDuplicate, setConfirmDuplicate] = useState(false);
   const formRef = useRef(null);
@@ -92,8 +94,8 @@ export default function ProductFormModal({ product, products, onSave, onClose })
           <div className="form-grid">
             <TextInput className="form-grid__full" label="Product name" required value={values.name} onChange={set('name')} error={errors.name} maxLength={140} autoComplete="off" />
             {duplicate && <p className="form-note form-grid__full" role="status">A product named “{duplicate.name}” already exists. You can still save, but check you are not adding it twice.</p>}
-            <Select label="Category" required placeholder="Choose a category" options={toOptions(CATEGORIES)} value={values.category} onChange={set('category')} error={errors.category} />
-            <Select label="Unit" required placeholder="Choose a unit" options={toOptions(UNITS)} value={values.unit} onChange={set('unit')} error={errors.unit} />
+            <Select label="Category" required placeholder="Choose a category" options={toOptions(categoryList)} value={values.category} onChange={set('category')} error={errors.category} />
+            <Select label="Unit" required placeholder="Choose a unit" options={toOptions([...units, 'Other'])} value={values.unit} onChange={set('unit')} error={errors.unit} />
             {values.unit === 'Other' && (
               <TextInput className="form-grid__full" label="Custom unit" required value={values.customUnit} onChange={set('customUnit')} error={errors.customUnit} placeholder="e.g. Roll" maxLength={30} />
             )}

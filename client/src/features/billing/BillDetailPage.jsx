@@ -43,7 +43,7 @@ export default function BillDetailPage() {
       render: (p) => (
         <span>
           {formatLong(p.date)}
-          {p.note && <span className="table-meta">{p.note}</span>}
+          {(p.method || p.note) && <span className="table-meta">{[p.method, p.note].filter(Boolean).join(' · ')}</span>}
         </span>
       ),
     },

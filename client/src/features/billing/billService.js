@@ -27,13 +27,13 @@ export function addBill(bill) {
  * Adds a payment to a bill. Items and totals are never touched: only the payment history grows.
  * Returns { ok: true, payment } or { ok: false, error }. Overpayment and non-positive amounts are refused.
  */
-export function recordPayment(billId, { date, amountPaise, note = '' }) {
+export function recordPayment(billId, { date, amountPaise, note = '', method = '' }) {
   const bill = bills.find((b) => b.id === billId);
   if (!bill) return { ok: false, error: 'Bill not found.' };
   if (!Number.isInteger(amountPaise) || amountPaise <= 0) return { ok: false, error: 'Payment must be more than ₹0.' };
   const { balance } = summarizeBill(bill);
   if (amountPaise > balance) return { ok: false, error: 'Payment is more than the balance due.' };
-  const payment = { id: nextPaymentId(bills), billId, date, amountPaise, ...(note.trim() ? { note: note.trim() } : {}) };
+  const payment = { id: nextPaymentId(bills), billId, date, amountPaise, ...(method ? { method } : {}), ...(note.trim() ? { note: note.trim() } : {}) };
   bills = bills.map((b) => (b.id === billId ? { ...b, payments: [...b.payments, payment] } : b));
   emit();
   return { ok: true, payment };

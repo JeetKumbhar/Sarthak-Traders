@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Table from '../../components/tables/Table.jsx';
 import { formatMobile } from '../customers/customerValidation.js';
-import { BUSINESS } from '../../data/mock/business.js';
+import { useSettings } from '../settings/useSettings.js';
 import { formatINR } from '../../lib/money.js';
 import { formatLong } from '../../lib/dates.js';
 
@@ -20,8 +20,9 @@ const itemColumns = [
  * detail: { id, date, customer, items: [{ name, qty, unit, ratePaise, amountPaise }], subtotal, grandTotal, paid, balance }
  */
 export default function InvoiceView({ detail: d, linkCustomer = true }) {
+  const BUSINESS = useSettings().business;
   const customer = d.customer;
-  const businessLine = [BUSINESS.address, BUSINESS.phone, BUSINESS.gstin && `GSTIN ${BUSINESS.gstin}`].filter(Boolean).join(' · ');
+  const businessLine = [BUSINESS.address, BUSINESS.phone].filter(Boolean).join(' · ');
   return (
     <article className="panel invoice" aria-label={`Invoice ${d.id}`}>
       <div className="invoice__top">

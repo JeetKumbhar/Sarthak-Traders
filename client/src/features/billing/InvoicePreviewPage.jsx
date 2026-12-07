@@ -8,12 +8,13 @@ import InvoiceDocument from './InvoiceDocument.jsx';
 import { useBills } from './useBills.js';
 import { useCustomers } from '../customers/useCustomers.js';
 import { getBillDetail } from './billDetail.js';
-import { BUSINESS } from '../../data/mock/business.js';
+import { useSettings } from '../settings/useSettings.js';
 
 export default function InvoicePreviewPage() {
   const { id } = useParams();
   const bills = useBills();
   const customers = useCustomers();
+  const settings = useSettings();
   const bill = bills.find((b) => b.id === id);
 
   if (!bill) {
@@ -43,7 +44,7 @@ export default function InvoicePreviewPage() {
       </p>
       <div className="invoice-stage">
         <FitToWidth>
-          <InvoiceDocument detail={detail} business={BUSINESS} />
+          <InvoiceDocument detail={detail} business={settings.business} terms={settings.invoice.terms} />
         </FitToWidth>
       </div>
     </div>
