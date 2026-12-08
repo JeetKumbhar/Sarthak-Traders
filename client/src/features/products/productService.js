@@ -1,7 +1,7 @@
 import { PRODUCTS } from '../../data/mock/products.js';
 import { normalizeName } from './productValidation.js';
 
-// In-memory catalogue shared by the Products page and (from Phase 6) the Create bill page.
+// In-memory catalogue shared by the Products page and the Create bill page.
 // Edits last until the page is reloaded. Replace the bodies of these functions with API calls later.
 const seed = () => PRODUCTS.map((p) => ({ description: '', active: true, ...p }));
 let products = seed();

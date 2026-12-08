@@ -193,7 +193,7 @@ export default function NewBillPage() {
 
           <section className="panel" aria-labelledby="items-title">
             <h2 className="panel__title" id="items-title">2. Products</h2>
-            <ProductPicker products={products} onAdd={addProduct} />
+            <ProductPicker products={products} onAdd={addProduct} hasItems={lines.length > 0} />
             <p className="pick-notice" aria-live="polite">{notice}</p>
             <BillItemsTable lines={lines} errors={errors.lines} shown={shown} onChange={changeLine} onTouch={touch} onRemove={removeLine} onEnterQty={focusProductSearch} />
             {showErrors && errors.items && <p className="field__error form-error" role="alert">{errors.items}</p>}

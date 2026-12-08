@@ -84,18 +84,18 @@ export default function RecordPaymentModal({ bill, customer, onClose, onRecorded
           <div className="row-wrap">
             <Button variant="secondary" size="sm" onClick={() => setAmountText(paiseToInputText(s.balance))}>Pay full balance</Button>
           </div>
-          <DateInput label="Payment date" required value={dateText} min={bill.date} max={DEMO_TODAY} onChange={(e) => setDateText(e.target.value)} error={(showErrors || touched) ? errors.date : undefined} />
-          {paymentMethods.length > 0 && (
-            <Select label="Payment method (optional)" placeholder="Not specified" options={paymentMethods.map((m) => ({ value: m, label: m }))} value={method} onChange={(e) => setMethod(e.target.value)} />
-          )}
-          <TextInput label="Reference or note (optional)" value={note} onChange={(e) => setNote(e.target.value)} maxLength={120} autoComplete="off" placeholder="e.g. UPI reference" error={showErrors ? errors.note : undefined} />
-
           <div className="pay-result" aria-label="Result of this payment" aria-live="polite">
             <p className="pay-result__label">Balance after this payment</p>
             <p className="pay-result__value">{formatINR(preview.balance)}</p>
             <StatusBadge status={preview.status} />
             {!preview.valid && <p className="field__hint">Enter an amount to see the new balance.</p>}
           </div>
+          <DateInput label="Payment date" required value={dateText} min={bill.date} max={DEMO_TODAY} onChange={(e) => setDateText(e.target.value)} error={(showErrors || touched) ? errors.date : undefined} />
+          {paymentMethods.length > 0 && (
+            <Select label="Payment method (optional)" placeholder="Not specified" options={paymentMethods.map((m) => ({ value: m, label: m }))} value={method} onChange={(e) => setMethod(e.target.value)} />
+          )}
+          <TextInput label="Reference or note (optional)" value={note} onChange={(e) => setNote(e.target.value)} maxLength={120} autoComplete="off" placeholder="e.g. UPI reference" error={showErrors ? errors.note : undefined} />
+
           {serviceError && <p className="field__error" role="alert">{serviceError}</p>}
         </div>
       </form>

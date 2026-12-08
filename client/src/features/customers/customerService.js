@@ -2,7 +2,7 @@ import { CUSTOMERS } from '../../data/mock/customers.js';
 import { normalizeSpaces } from '../../lib/text.js';
 import { normalizeMobile } from './customerValidation.js';
 
-// In-memory customer store shared by Customers, Dashboard and (Phase 6) Create bill. Resets on reload.
+// In-memory customer store shared by Customers, Dashboard and Create bill. Resets on reload.
 const seed = () => CUSTOMERS.map((c) => ({ city: '', state: '', pin: '', gstin: '', notes: '', ...c }));
 let customers = seed();
 let nextId = CUSTOMERS.length + 1;

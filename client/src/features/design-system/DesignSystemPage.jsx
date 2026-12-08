@@ -15,7 +15,7 @@ import DateInput from '../../components/forms/DateInput.jsx';
 import Table from '../../components/tables/Table.jsx';
 import { useToast } from '../../app/providers/ToastProvider.jsx';
 
-// Demo-only sample rows for showing the table component. Real mock data arrives in Phase 3.
+// Demo-only sample rows for showing the table component. Real demo data lives in data/mock.
 const DEMO_ROWS = [
   { id: 1, name: 'UltraTech Cement PPC', unit: 'Bag', rate: '₹380', status: 'paid' },
   { id: 2, name: 'Roofing Sheets', unit: 'Sheet', rate: '₹850', status: 'partial' },

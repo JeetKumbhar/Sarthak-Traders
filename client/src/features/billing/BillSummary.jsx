@@ -40,9 +40,11 @@ export default function BillSummary({
       </div>
 
       <dl className="totals totals--full" aria-label="Payment result">
-        <div className={`totals__row ${totals.balance > 0 ? 'totals__row--due' : 'totals__row--paid'}`}><dt>Balance due</dt><dd>{formatINR(totals.balance)}</dd></div>
+        <div className={`totals__row ${totals.grandTotal === 0 ? '' : totals.balance > 0 ? 'totals__row--due' : 'totals__row--paid'}`}><dt>Balance due</dt><dd>{formatINR(totals.balance)}</dd></div>
       </dl>
-      <div className="summary__status"><StatusBadge status={totals.status} /></div>
+      <div className="summary__status">
+        {totals.grandTotal > 0 ? <StatusBadge status={totals.status} /> : <p className="field__hint">Add items to see the payment status.</p>}
+      </div>
 
       <div className="summary__actions">
         <Button variant="accent" size="lg" onClick={onGenerate}>Generate bill</Button>
@@ -51,7 +53,7 @@ export default function BillSummary({
           <Button variant="secondary" onClick={onSaveDraft}>Save draft</Button>
         </div>
         <Button variant="tertiary" onClick={onDiscard}>Discard</Button>
-        <p className="field__hint">Creates the bill in this prototype. PDF download arrives in Phase 7.</p>
+        <p className="field__hint">After creating the bill, print it or save it as a PDF from its invoice page.</p>
       </div>
     </section>
   );

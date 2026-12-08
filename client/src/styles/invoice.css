@@ -13,7 +13,7 @@
   -webkit-print-color-adjust: exact; print-color-adjust: exact;
 }
 .sheet p { margin: 0; overflow-wrap: anywhere; }
-.placeholder { color: #7a86a3; font-style: italic; }
+.placeholder { color: #66738f; font-style: italic; }
 .num { text-align: right; }
 
 .sheet__header { display: flex; justify-content: space-between; gap: 8mm; padding-bottom: 5mm; border-bottom: 1.2mm solid var(--yellow-500); }

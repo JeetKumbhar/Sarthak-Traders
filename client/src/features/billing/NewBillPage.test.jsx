@@ -127,6 +127,13 @@ describe('Create bill', () => {
     expect(getBills()).toHaveLength(25);
   });
 
+  it('shows no payment status until the bill has items', () => {
+    setup();
+    expect(summary().queryByText('Paid')).not.toBeInTheDocument();
+    expect(summary().queryByText('Unpaid')).not.toBeInTheDocument();
+    expect(summary().getByText('Add items to see the payment status.')).toBeInTheDocument();
+  });
+
   it('Mark fully paid fills the grand total and settles the balance', async () => {
     setup();
     await addProduct('UltraTech Cement PPC');

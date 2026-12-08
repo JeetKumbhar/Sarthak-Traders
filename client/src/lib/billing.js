@@ -16,7 +16,7 @@ export function getPaymentStatus(grandTotalPaise, paidPaise) {
   return paidPaise > 0 ? 'partial' : 'unpaid';
 }
 
-/** Totals for a stored bill. Phase 2 uses a no-tax, no-discount demo total; tax rules are pending client confirmation. */
+/** Totals for a stored bill. The demo total has no tax or discount; tax rules are pending client confirmation. */
 export function summarizeBill(bill) {
   const subtotal = bill.items.reduce((sum, i) => sum + calcLineAmount(i.qty, i.ratePaise), 0);
   const grandTotal = subtotal;

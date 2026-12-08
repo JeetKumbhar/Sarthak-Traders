@@ -5,11 +5,13 @@ import { formatINR } from '../../lib/money.js';
 const LIMIT = 6;
 
 /** products: active products only. Press Enter in the search box to add the first match. */
-export default function ProductPicker({ products, onAdd }) {
+export default function ProductPicker({ products, onAdd, hasItems = false }) {
   const [query, setQuery] = useState('');
   const q = query.trim().toLowerCase();
   const all = products.filter((p) => !q || p.name.toLowerCase().includes(q)).sort((a, b) => a.name.localeCompare(b.name));
   const matches = all.slice(0, LIMIT);
+  // With items already on the bill, keep the list out of the way until the user searches.
+  const showList = Boolean(q) || !hasItems;
 
   function add(product) {
     onAdd(product);
@@ -27,9 +29,10 @@ export default function ProductPicker({ products, onAdd }) {
     >
       <SearchInput label="Search products" placeholder="Search products to add…" value={query} onChange={setQuery} />
       <p className="field__hint pick-hint">
-        {q ? 'Press Enter to add the first match.' : 'Type a name, or tap a product to add it.'}
-        {all.length > LIMIT && ` Showing ${LIMIT} of ${all.length}.`}
+        {q ? 'Press Enter to add the first match.' : hasItems ? 'Search for another product to add it.' : 'Type a name, or tap a product to add it.'}
+        {showList && all.length > LIMIT && ` Showing ${LIMIT} of ${all.length}.`}
       </p>
+      {showList && (
       <ul className="pick-list" aria-label="Products">
         {matches.map((p) => (
           <li key={p.id}>
@@ -40,7 +43,8 @@ export default function ProductPicker({ products, onAdd }) {
           </li>
         ))}
       </ul>
-      {matches.length === 0 && <p className="muted">No active product matches “{query.trim()}”.</p>}
+      )}
+      {showList && matches.length === 0 && <p className="muted">No active product matches “{query.trim()}”.</p>}
     </div>
   );
 }

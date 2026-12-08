@@ -59,7 +59,8 @@
 }
 
 @media (min-width: 1024px) {
-  .topbar, .sidebar__close, .shell__scrim { display: none; }
+  .topbar, .shell__scrim { display: none; }
+  .sidebar .sidebar__close { display: none; } /* more specific than .icon-btn, which would otherwise keep it visible */
   .sidebar { width: 248px; transform: none; visibility: visible; transition: none; }
   .shell__body { margin-left: 248px; }
   .main { padding: var(--space-5) var(--space-6) 48px; }

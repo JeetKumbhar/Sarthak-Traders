@@ -37,7 +37,7 @@
 .field__hint { font-size: 0.8125rem; color: var(--muted); }
 .field__error { font-size: 0.8125rem; color: var(--red-700); font-weight: 600; }
 .input-wrap { display: flex; align-items: center; min-height: var(--control-h); background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); overflow: hidden; }
-.input-wrap:focus-within { border-color: var(--focus); box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.25); }
+.input-wrap:focus-within { border-color: var(--focus); outline: 3px solid var(--focus); outline-offset: 1px; }
 .input-wrap--error { border-color: var(--red-700); }
 .input-prefix { padding-left: 12px; color: var(--muted); display: inline-flex; }
 .input {
@@ -45,7 +45,7 @@
   border: 0; background: transparent; font-size: 1rem;
 }
 .input:focus { outline: none; }
-.input::placeholder { color: #7a86a3; }
+.input::placeholder { color: #66738f; }
 .input-prefix + .input { padding-left: 8px; }
 .select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%); background-position: calc(100% - 18px) 50%, calc(100% - 13px) 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-right: 36px; }
 .search-clear { margin-right: 4px; width: 36px; height: 36px; }
@@ -132,7 +132,8 @@
 }
 
 /* Toasts */
-.toasts { position: fixed; z-index: 90; left: var(--space-3); right: var(--space-3); bottom: calc(var(--space-3) + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: var(--space-2); pointer-events: none; }
+/* On phones the toasts sit at the top so they never cover the buttons and totals bar at the bottom. */
+.toasts { position: fixed; z-index: 90; left: var(--space-3); right: var(--space-3); top: calc(64px + env(safe-area-inset-top)); display: flex; flex-direction: column; gap: var(--space-2); pointer-events: none; }
 .toast { pointer-events: auto; display: flex; align-items: flex-start; gap: var(--space-3); background: var(--navy-900); color: #fff; border-radius: var(--radius); padding: var(--space-3) var(--space-3) var(--space-3) var(--space-4); box-shadow: var(--shadow-md); border-left: 6px solid var(--blue-700); }
 .toast--success { border-left-color: #2fb866; }
 .toast--error { border-left-color: #ef5a4a; }
@@ -140,5 +141,5 @@
 .toast__title { font-weight: 700; }
 .toast__msg { color: #d3dbf0; font-size: 0.9375rem; }
 @media (min-width: 640px) {
-  .toasts { left: auto; width: 380px; right: var(--space-5); bottom: var(--space-5); }
+  .toasts { left: auto; width: 380px; right: var(--space-5); top: auto; bottom: var(--space-5); }
 }

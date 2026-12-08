@@ -19,7 +19,7 @@ const itemColumns = [
  * The bill as the customer sees it. Used by the bill page and the Create bill preview.
  * detail: { id, date, customer, items: [{ name, qty, unit, ratePaise, amountPaise }], subtotal, grandTotal, paid, balance }
  */
-export default function InvoiceView({ detail: d, linkCustomer = true }) {
+export default function InvoiceView({ detail: d }) {
   const BUSINESS = useSettings().business;
   const customer = d.customer;
   const businessLine = [BUSINESS.address, BUSINESS.phone].filter(Boolean).join(' · ');
@@ -45,7 +45,7 @@ export default function InvoiceView({ detail: d, linkCustomer = true }) {
         <h2 className="invoice__label" id={`bill-to-${d.id}`}>Bill to</h2>
         {customer ? (
           <>
-            <p>{linkCustomer ? <Link className="link-strong" to={`/customers/${customer.id}`}>{customer.name}</Link> : <strong>{customer.name}</strong>}</p>
+            <p><Link className="link-strong" to={`/customers/${customer.id}`}>{customer.name}</Link></p>
             {customer.mobile && <p>{formatMobile(customer.mobile)}</p>}
             {customer.address && <p>{customer.address}</p>}
             {[customer.city, customer.state, customer.pin].some(Boolean) && <p>{[customer.city, customer.state, customer.pin].filter(Boolean).join(', ')}</p>}

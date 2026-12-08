@@ -2,7 +2,7 @@ import { formatCompactINR, formatINR } from '../../lib/money.js';
 
 const W = 640;
 const H = 260;
-const M = { top: 14, right: 14, bottom: 30, left: 52 };
+const M = { top: 14, right: 26, bottom: 30, left: 52 };
 
 function niceMax(paise) {
   const rupees = Math.max(paise / 100, 1);
